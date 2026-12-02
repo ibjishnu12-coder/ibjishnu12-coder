@@ -13,27 +13,28 @@ jobs:
       - name: Generate Clean XML Files
         run: |
           python3 -c '
-          manifest = """<?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://android.com">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-              <application android:allowBackup="true" android:label="Malayalam Screen Translator" android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
-                  <activity android:name=".MainActivity" android:exported="true">
+          p = "android" + ":"
+          manifest = f"""<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns{p}android="http://android.com">
+              <uses-permission {p}name="android.permission.INTERNET" />
+              <uses-permission {p}name="android.permission.SYSTEM_ALERT_WINDOW" />
+              <application {p}allowBackup="true" {p}label="Malayalam Screen Translator" {p}theme="@style/Theme.AppCompat.Light.DarkActionBar">
+                  <activity {p}name=".MainActivity" {p}exported="true">
                       <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
+                          <action {p}name="android.intent.action.MAIN" />
+                          <category {p}name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
-                  <service android:name=".ScreenTranslateService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+                  <service {p}name=".ScreenTranslateService" {p}permission="android.permission.BIND_ACCESSIBILITY_SERVICE" {p}exported="true">
                       <intent-filter>
-                          <action android:name="android.accessibilityservice.AccessibilityService" />
+                          <action {p}name="android.accessibilityservice.AccessibilityService" />
                       </intent-filter>
-                      <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_config" />
+                      <meta-data {p}name="android.accessibilityservice" {p}resource="@xml/accessibility_config" />
                   </service>
               </application>
           </manifest>"""
-          config = """<?xml version="1.0" encoding="utf-8"?>
-          <accessibility-service xmlns:android="http://android.com" android:accessibilityFeedbackType="feedbackGeneric" android:canTakeScreenshot="true" android:accessibilityFlags="flagDefault" />"""
+          config = f"""<?xml version="1.0" encoding="utf-8"?>
+          <accessibility-service xmlns{p}android="http://android.com" {p}accessibilityFeedbackType="feedbackGeneric" {p}canTakeScreenshot="true" {p}accessibilityFlags="flagDefault" />"""
           open("app/src/main/AndroidManifest.xml", "w").write(manifest)
           open("app/src/main/res/xml/accessibility_config.xml", "w").write(config)
           '
